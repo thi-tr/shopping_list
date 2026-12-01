@@ -18,4 +18,9 @@ final groceryItems = [
       name: 'Beef Steak',
       quantity: 1,
       category: categories[Categories.meat]!),
+  GroceryItem(
+      id: 'd', 
+      name: 'Ramen', 
+      quantity: 3, 
+      category: categories[Categories.carbs]!),
 ];
