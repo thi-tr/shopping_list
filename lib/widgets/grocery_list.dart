@@ -16,29 +16,22 @@ class GroceryList extends StatefulWidget {
 }
 
 class _GroceryListState extends State<GroceryList> {
-  List<GroceryItem> _groceryItems = [];
   final List<GroceryItem> _loadedItems = [];
   var _isLoading = true;
-  void _addItem() async {
-    final newItem = await Navigator.of(
-      context,
-    ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
-    if(newItem ==null)
-    {
-      return;
-    }
-    setState(() {
-      _groceryItems = _loadedItems;
+  String? _error="";
 
-    });
-  }
-
+  List<GroceryItem> _groceryItems = [];
   void _loadItems() async{
     final url = Uri.https(
         'grocery-items-48f23-default-rtdb.firebaseio.com',
         'shopping-list.json',
       );
     final response = await http.get(url);
+    if(response.statusCode >400){
+		  setState(() {
+        _error = "Failed to fetch data. Try again later";
+      });
+    };
     // print(response);
     final Map<String, dynamic> listData = json.decode(response.body);
     for (final item in listData.entries) {
@@ -59,6 +52,19 @@ class _GroceryListState extends State<GroceryList> {
     });
   }
 
+  void _addItem() async {
+    final newItem = await Navigator.of(
+      context,
+    ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
+    if(newItem ==null)
+    {
+      return;
+    }
+    setState(() {
+      _groceryItems.add(newItem);
+    });
+  }
+
   void _removeItem(GroceryItem item) {
     setState(() {
       _groceryItems.remove(item);
@@ -76,9 +82,12 @@ class _GroceryListState extends State<GroceryList> {
     Widget content = const Center(
       child: Text("Please click the + to add your First Item!"),
     );
+    if (_error != null) {
+      content = Center(child: Text(_error!));
+    }
     if (_isLoading){
       content = const Center(child: CircularProgressIndicator());
-    };
+    }
     if (_groceryItems.isNotEmpty) {
       content = ListView.builder(
         itemCount: _groceryItems.length,
@@ -99,7 +108,7 @@ class _GroceryListState extends State<GroceryList> {
         ),
       );
     }
-    // TODO: implement build
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Your Grocery List"),
