@@ -16,7 +16,7 @@ class GroceryList extends StatefulWidget {
 }
 
 class _GroceryListState extends State<GroceryList> {
-  final _groceryItems = [];
+  List<GroceryItem> _groceryItems = [];
   void _addItem() async {
     final newItem = await Navigator.of(
       context,
@@ -30,9 +30,8 @@ class _GroceryListState extends State<GroceryList> {
         'shopping-list.json',
       );
     final response = await http.get(url);
-
     // print(response);
-    final Map<String, Map<String, dynamic>> listData = json.decode(response.body);
+    final Map<String, dynamic> listData = json.decode(response.body);
     final List<GroceryItem> _loadedItems = [];
     for (final item in listData.entries) {
       final currentCat = categories.entries.firstWhere(
@@ -47,6 +46,9 @@ class _GroceryListState extends State<GroceryList> {
         ),
       );
     }
+    setState(() {
+      _groceryItems = _loadedItems;
+    });
   }
 
   void _removeItem(GroceryItem item) {
