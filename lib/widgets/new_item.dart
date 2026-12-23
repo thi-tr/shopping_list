@@ -148,9 +148,14 @@ class _NewItemState extends State<NewItem> {
                     _isSending ? null: () {_formKey.currentState!.reset();}, 
                     child: const Text("Reset")),
                   ElevatedButton(
-                    onPressed:
-                    _isSending ? null: _saveItem,
-                    child: const Text("Add Item"),
+	                  onPressed: _isSending ? null : _saveItem,
+	                  child: _isSending
+		                  ? SizedBox(
+                        height: 16,
+                        width: 16,
+                        child: CircularProgressIndicator(),
+                      )
+                    : Text("Add Item"),
                   ),
                 ],
               ),
