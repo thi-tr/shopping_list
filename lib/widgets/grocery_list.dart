@@ -17,6 +17,8 @@ class GroceryList extends StatefulWidget {
 
 class _GroceryListState extends State<GroceryList> {
   List<GroceryItem> _groceryItems = [];
+  final List<GroceryItem> _loadedItems = [];
+  var _isLoading = true;
   void _addItem() async {
     final newItem = await Navigator.of(
       context,
@@ -26,7 +28,8 @@ class _GroceryListState extends State<GroceryList> {
       return;
     }
     setState(() {
-      _groceryItems.add(newItem);
+      _groceryItems = _loadedItems;
+
     });
   }
 
@@ -38,7 +41,6 @@ class _GroceryListState extends State<GroceryList> {
     final response = await http.get(url);
     // print(response);
     final Map<String, dynamic> listData = json.decode(response.body);
-    final List<GroceryItem> _loadedItems = [];
     for (final item in listData.entries) {
       final currentCat = categories.entries.firstWhere(
         (catItem) => catItem.value.title == item.value['category'],
@@ -74,6 +76,9 @@ class _GroceryListState extends State<GroceryList> {
     Widget content = const Center(
       child: Text("Please click the + to add your First Item!"),
     );
+    if (_isLoading){
+      content = const Center(child: CircularProgressIndicator());
+    };
     if (_groceryItems.isNotEmpty) {
       content = ListView.builder(
         itemCount: _groceryItems.length,

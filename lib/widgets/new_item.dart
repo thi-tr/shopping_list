@@ -21,9 +21,13 @@ class _NewItemState extends State<NewItem> {
   var _enteredName = '';
   var _enteredQuantity = 1;
   var _selectedCategory = categories[Categories.vegetables]!;
+  var _isSending = false;
   void _saveItem() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
+      setState(() {
+        _isSending = true;
+      });
       print("Name: ${_enteredName}");
       print("Quantity: ${_enteredQuantity}");
       print("Category: ${_selectedCategory}");
@@ -139,9 +143,13 @@ class _NewItemState extends State<NewItem> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: () {}, child: const Text("Reset")),
+                  TextButton(
+                    onPressed: 
+                    _isSending ? null: () {_formKey.currentState!.reset();}, 
+                    child: const Text("Reset")),
                   ElevatedButton(
-                    onPressed: _saveItem,
+                    onPressed:
+                    _isSending ? null: _saveItem,
                     child: const Text("Add Item"),
                   ),
                 ],
