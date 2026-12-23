@@ -11,7 +11,6 @@ class NewItem extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    // TODO: implement createState
     return _NewItemState();
   }
 }
@@ -22,15 +21,18 @@ class _NewItemState extends State<NewItem> {
   var _enteredQuantity = 1;
   var _selectedCategory = categories[Categories.vegetables]!;
   var _isSending = false;
+
   void _saveItem() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       setState(() {
         _isSending = true;
       });
+
       print("Name: ${_enteredName}");
       print("Quantity: ${_enteredQuantity}");
       print("Category: ${_selectedCategory}");
+      
       final url = Uri.https(
         'grocery-items-48f23-default-rtdb.firebaseio.com',
         'shopping-list.json',

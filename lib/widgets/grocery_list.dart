@@ -10,7 +10,6 @@ class GroceryList extends StatefulWidget {
   const GroceryList({super.key});
   @override
   State<StatefulWidget> createState() {
-    // TODO: implement createState
     return _GroceryListState();
   }
 }
@@ -23,15 +22,16 @@ class _GroceryListState extends State<GroceryList> {
   List<GroceryItem> _groceryItems = [];
   void _loadItems() async{
     final url = Uri.https(
-        'grocery-items-48f23-default-rtdb.firebaseio.com',
-        'shopping-list.json',
-      );
+      'grocery-items-48f23-default-rtdb.firebaseio.com',
+      'shopping-list.json',
+    );
     final response = await http.get(url);
     if(response.statusCode >400){
 		  setState(() {
         _error = "Failed to fetch data. Try again later";
       });
-    };
+    }
+    
     // print(response);
     final Map<String, dynamic> listData = json.decode(response.body);
     for (final item in listData.entries) {
@@ -56,8 +56,7 @@ class _GroceryListState extends State<GroceryList> {
     final newItem = await Navigator.of(
       context,
     ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
-    if(newItem ==null)
-    {
+    if(newItem ==null){
       return;
     }
     setState(() {
@@ -72,7 +71,7 @@ class _GroceryListState extends State<GroceryList> {
     });
     final url = Uri.https(
       'grocery-items-48f23-default-rtdb.firebaseio.com',
-      'shopping-list${item.id}.json',
+      'shopping-list/${item.id}.json',
     );
     var response = await http.delete(url);
     if(response.statusCode >400)
