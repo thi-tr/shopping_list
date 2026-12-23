@@ -1,6 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:shopping_list/data/dummy_items.dart';
+import 'package:http/http.dart' as http;
 import 'package:shopping_list/models/grocery_item.dart';
 import 'package:shopping_list/widgets/new_item.dart';
 
@@ -19,19 +18,28 @@ class _GroceryListState extends State<GroceryList> {
     final newItem = await Navigator.of(
       context,
     ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
-    if (newItem == null) {
-      return;
-    } else {
-      setState(() {
-        _groceryItems.add(newItem);
-      });
-    }
+    _loadItems();
+  }
+
+  void _loadItems(){
+    final url = Uri.https(
+        'grocery-items-48f23-default-rtdb.firebaseio.com',
+        'shopping-list.json',
+      );
+    final response = http.get(url);
+    print(response);
   }
 
   void _removeItem(GroceryItem item) {
     setState(() {
       _groceryItems.remove(item);
     });
+  }
+
+  @override
+  void initState(){
+    super.initState();
+    _loadItems();
   }
 
   @override
